@@ -1,0 +1,24 @@
+# Fabric / local configuration
+.env
+*.secret
+*.token
+config.local.*
+
+# Source and report artefacts are intentionally not published
+data/
+*.xlsx
+*.xls
+*.csv
+*.pbix
+
+# Python / notebook outputs
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

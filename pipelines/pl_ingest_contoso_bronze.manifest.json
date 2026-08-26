@@ -1,0 +1,36 @@
+{
+  "name": "pl_ingest_contoso_bronze",
+  "artifactType": "sanitised-design-manifest",
+  "description": "Parallel ingestion of 11 logical Excel sheets into Bronze Delta tables, followed by the data-quality notebook.",
+  "loadPattern": {
+    "source": "Excel workbook (path intentionally excluded)",
+    "destination": "lh_contoso_analytics.bronze",
+    "columnLandingType": "string",
+    "tableAction": "overwrite"
+  },
+  "copyActivities": [
+    {"name": "copy_fact_travel_raw", "sourceSheet": "Data", "destinationTable": "fact_travel_raw"},
+    {"name": "copy_dim_age_raw", "sourceSheet": "Age", "destinationTable": "dim_age_raw"},
+    {"name": "copy_dim_country_raw", "sourceSheet": "Country", "destinationTable": "dim_country_raw"},
+    {"name": "copy_dim_customer_raw", "sourceSheet": "Customer", "destinationTable": "dim_customer_raw"},
+    {"name": "copy_dim_gender_raw", "sourceSheet": "Gender", "destinationTable": "dim_gender_raw"},
+    {"name": "copy_dim_hotel_raw", "sourceSheet": "Hotel Visited", "destinationTable": "dim_hotel_raw"},
+    {"name": "copy_dim_primary_interest_raw", "sourceSheet": "Primary interest", "destinationTable": "dim_primary_interest_raw"},
+    {"name": "copy_dim_purchased_spa_visit_raw", "sourceSheet": "Purchased spa visit", "destinationTable": "dim_purchased_spa_visit_raw"},
+    {"name": "copy_dim_rented_sports_equipment_raw", "sourceSheet": "Rented sports equipment", "destinationTable": "dim_rented_sports_equipment_raw"},
+    {"name": "copy_dim_reservation_type_raw", "sourceSheet": "Reservation type", "destinationTable": "dim_reservation_type_raw"},
+    {"name": "copy_dim_source_raw", "sourceSheet": "Source", "destinationTable": "dim_source_raw"}
+  ],
+  "notebookActivity": {
+    "name": "run_contoso_silver_gold",
+    "notebook": "nb_contoso_data_quality",
+    "runAfter": "all copy activities succeed"
+  },
+  "verifiedRun": {
+    "copyActivitiesSucceeded": 11,
+    "notebookActivitiesSucceeded": 1,
+    "totalActivitiesSucceeded": 12,
+    "totalActivities": 12
+  }
+}
+
